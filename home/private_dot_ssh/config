@@ -11,32 +11,10 @@ Include config.d/*
 # 2026-12-07 Minimum bar default secure settings
 # Must come LAST because in SSH config, FIRST match wins
 Host *
-  # Disables SSH protocol-level compression (helps mitigate compression side-channel/resource abuse ) like CRIME
-  # Will slow some bulk transfers
-  Compression no
+
+  ## Authentication
   # Disables standard password-based login prompts except on config.local case-by-case basis
   PasswordAuthentication no
-  # Disables X11 graphical window forwarding because X11 is a security nightmare
-  ForwardX11 no
-  # Disables trusted X11 forwarding (which grants broader access to the local X server).
-  ForwardX11Trusted no
-  # Sends a keepalive/alive check over the encrypted channel every 600 seconds (10 minutes) if no data is received from the server
-  ServerAliveInterval 600
-  # For security, do not forward an agent to every remote host, only certain ones
-  # https://www.cvedetails.com/cve/CVE-2023-38408
-  ForwardAgent no
-  # Prevent remote hosts from connecting to ports forwarded from the local client unless explicitly configured otherwise on the server
-  GatewayPorts no
-  # Causes the SSH client to exit if dynamic, local, or remote port forwarding cannot be bound/established.
-  ExitOnForwardFailure yes
-  # Restricts symmetric encryption ciphers to modern AEAD and CTR modes
-  Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
-  # Disables host-based authentication (relying on trusted host network identity rather than user keys) - not secure
-  HostbasedAuthentication no
-  # Restricts Message Authentication Codes to SHA-2, prioritizing Encrypt-then-MAC (-etm@openssh.com) variants
-  MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
-  # Restricts key exchange algorithms to Curve25519, strong DH groups (14/16/18/exchange with SHA-256/512), and NIST ECDH curves
-  KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
   # Enforces normal host key checking even when connecting to localhost / loopback addresses
   NoHostAuthenticationForLocalhost no
   # Disables executing local shell commands via LocalCommand directives or ~C escape sequences
@@ -47,11 +25,42 @@ Host *
   ProxyUseFdpass no
   # Explicitly enables public-key authentication
   PubkeyAuthentication yes
-  # But RSA must be this size
-  RequiredRSASize 2048
-  # Enables TCP-level keepalive packets to detect dead connections (note: unauthenticated at the TCP layer, unlike ServerAliveInterval)
-  TCPKeepAlive yes
+  # Disables host-based authentication (relying on trusted host network identity rather than user keys) - not secure
+  HostbasedAuthentication no
   # Disables keyboard-interactive authentication (such as challenge-response / PAM / OTP prompts via this method) - they are vulnerable to MiTM
   KbdInteractiveAuthentication no
   # for 1password use where it may offer many identities
   IdentitiesOnly yes
+
+  ## Forwarding
+  # Disables X11 graphical window forwarding because X11 is a security nightmare
+  ForwardX11 no
+  # Disables trusted X11 forwarding (which grants broader access to the local X server).
+  ForwardX11Trusted no
+  # For security, do not forward an agent to every remote host, only certain ones
+  # https://www.cvedetails.com/cve/CVE-2023-38408
+  ForwardAgent no
+  # Prevent remote hosts from connecting to ports forwarded from the local client unless explicitly configured otherwise on the server
+  GatewayPorts no
+  # Causes the SSH client to exit if dynamic, local, or remote port forwarding cannot be bound/established.
+  ExitOnForwardFailure yes
+
+  ## Network
+  # Sends a keepalive/alive check over the encrypted channel every 600 seconds (10 minutes) if no data is received from the server
+  ServerAliveInterval 600
+  # Enables TCP-level keepalive packets to detect dead connections (note: unauthenticated at the TCP layer, unlike ServerAliveInterval)
+  TCPKeepAlive yes
+  # Disables SSH protocol-level compression (helps mitigate compression side-channel/resource abuse ) like CRIME
+  # Will slow some bulk transfers
+  Compression no
+
+  ## Cryptology
+  # Restricts symmetric encryption ciphers to modern AEAD and CTR modes
+  Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+  # Restricts Message Authentication Codes to SHA-2, prioritizing Encrypt-then-MAC (-etm@openssh.com) variants
+  MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
+  # Restricts key exchange algorithms to Curve25519, strong DH groups (14/16/18/exchange with SHA-256/512), and NIST ECDH curves
+  KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
+  # But RSA must be this size
+  RequiredRSASize 2048
+
