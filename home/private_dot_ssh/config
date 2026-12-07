@@ -28,8 +28,6 @@ Host *
   PubkeyAuthentication yes
   # Disables host-based authentication (relying on trusted host network identity rather than user keys) - not secure
   HostbasedAuthentication no
-  # Disables keyboard-interactive authentication (such as challenge-response / PAM / OTP prompts via this method) - they are vulnerable to MiTM
-  KbdInteractiveAuthentication no
   # for 1password use where it may offer many identities
   IdentitiesOnly yes
 
