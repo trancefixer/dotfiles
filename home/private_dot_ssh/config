@@ -6,7 +6,7 @@
 Include config.local
 
 # Include all SSH config files, these will apply, not later defaults
-# This is where you put your host-specific settings to weaken security
+# This is where you put your host-specific settings
 Include config.d/*
 
 # 2026-12-07 Minimum bar default secure settings
@@ -45,8 +45,10 @@ Host *
   ExitOnForwardFailure yes
 
   ## Network
-  # Sends a keepalive/alive check over the encrypted channel every 600 seconds (10 minutes) if no data is received from the server
-  ServerAliveInterval 600
+  # Sends a keepalive/alive check over the encrypted channel this often if no data is received from the server
+  ServerAliveInterval 120
+  # Default attempts before giving up
+  ServerAliveCountMax 3
   # Enables TCP-level keepalive packets to detect dead connections (note: unauthenticated at the TCP layer, unlike ServerAliveInterval)
   TCPKeepAlive yes
   # Disables SSH protocol-level compression (helps mitigate compression side-channel/resource abuse ) like CRIME
