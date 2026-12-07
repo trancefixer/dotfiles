@@ -31,8 +31,6 @@ Host *
   ExitOnForwardFailure yes
   # Restricts symmetric encryption ciphers to modern AEAD and CTR modes
   Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
-  # Duplicate
-  GatewayPorts no
   # Disables host-based authentication (relying on trusted host network identity rather than user keys) - not secure
   HostbasedAuthentication no
   # Restricts Message Authentication Codes to SHA-2, prioritizing Encrypt-then-MAC (-etm@openssh.com) variants
@@ -41,8 +39,6 @@ Host *
   KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
   # Enforces normal host key checking even when connecting to localhost / loopback addresses
   NoHostAuthenticationForLocalhost no
-  # Duplicate
-  PasswordAuthentication no
   # Disables executing local shell commands via LocalCommand directives or ~C escape sequences
   PermitLocalCommand no
   # Sets publickey as the preferred authentication method order
