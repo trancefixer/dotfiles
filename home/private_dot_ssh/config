@@ -31,7 +31,7 @@ Host *
   PreferredAuthentications publickey
   ProxyUseFdpass no
   PubkeyAuthentication yes
-  RequiredRSASize 1024
+  RequiredRSASize 2048
   TCPKeepAlive yes
   KbdInteractiveAuthentication no
   # for 1password use where it may offer many identities
