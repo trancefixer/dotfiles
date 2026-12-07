@@ -62,5 +62,4 @@ Host *
   # Restricts Message Authentication Codes to SHA-2, prioritizing Encrypt-then-MAC (-etm@openssh.com) variants
   MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
   # But RSA must be this size
-  RequiredRSASize 2048
-
+  RequiredRSASize 3072
