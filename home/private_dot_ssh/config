@@ -5,7 +5,8 @@
 # This comes first so it can match first and lock in a setting
 Include config.local
 
-# Include all SSH config files
+# Include all SSH config files, these will apply, not later defaults
+# This is where you put your host-specific settings to weaken security
 Include config.d/*
 
 # 2026-12-07 Minimum bar default secure settings
