@@ -2,7 +2,7 @@
 # First match for any keyword wins.
 
 # Include local system customizations last (hack jobs)
-# This comes first so it can override things
+# This comes first so it can match first and lock in a setting
 Include config.local
 
 # Include all SSH config files
