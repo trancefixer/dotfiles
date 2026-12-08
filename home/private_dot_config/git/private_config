@@ -76,3 +76,27 @@
 # (Git silently skips missing [include] paths on public-only hosts)
 [include]
         path = ~/.config/git/config.private
+
+# Example snippet for a user's private/local Git config (do NOT put usernames/emails here):
+# [credential "https://github.com"]
+#         helper =
+#         helper = !command -v gh >/dev/null 2>&1 && gh auth git-credential
+#
+# [credential "https://gist.github.com"]
+#         helper =
+#         helper = !command -v gh >/dev/null 2>&1 && gh auth git-credential
+#
+# Example ~/.config/git/config.private template for multi-account users:
+#
+# [includeIf "gitdir:~/work/"]
+#         path = ~/.config/git/work.gitconfig
+#
+# [includeIf "gitdir:~/personal/"]
+#         path = ~/.config/git/personal.gitconfig
+#
+# Inside ~/.config/git/work.gitconfig (kept private/local):
+# [user]
+#         name = Your Work Name
+#         email = you@work-domain.example
+# [credential "https://github.com"]
+#         username = your-work-github-handle
